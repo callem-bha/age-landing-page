@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build the AI-powered growth engine that fills your pipeline — and runs it for you. BHA Founding Partner offer.">
+  <title>AI Growth Engine — Founding Partner | Blu Horizon Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:ital,opsz,wght@0,14..32,300..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── VARIABLES ───────────────────────────────────────────────────────── */
+    :root {
+      --dark-bg:        #0F2B46;
+      --deeper-dark:    #0A1F33;
+      --elevated:       #122438;
+      --surface:        #1A3553;
+      --light-bg:       #F7F9FC;
+      --light-surface:  #FFFFFF;
+      --text-primary:   #F7F9FC;
+      --text-body:      #D0D6E0;
+      --text-muted:     #7B92AA;
+      --text-dark:      #0F2B46;
+      --text-dark-body: #3D5A73;
+      --text-dark-muted:#7B92AA;
+      --electric:       #1E6AFF;
+      --electric-hover: #3D7FFF;
+      --electric-glow:  rgba(30,106,255,0.35);
+      --border:         rgba(255,255,255,0.08);
+      --border-subtle:  rgba(255,255,255,0.05);
+      --border-strong:  rgba(255,255,255,0.13);
+      --navy-shadow:    rgba(15,43,70,0.18);
+      --navy-shadow-lg: rgba(15,43,70,0.12);
+      --sp:             120px 24px;  /* section padding */
+    }
+
+    /* ── RESET ───────────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-feature-settings: "cv01", "ss03";
+      font-optical-sizing: auto;
+      background: var(--dark-bg);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── PROGRESS BAR ────────────────────────────────────────────────────── */
+    #progress-bar {
+      position: fixed; top: 0; left: 0;
+      height: 2px; width: 0%;
+      background: var(--electric);
+      box-shadow: 0 0 10px var(--electric-glow), 0 0 20px rgba(30,106,255,0.2);
+      z-index: 9999;
+      transition: width 0.08s linear;
+    }
+
+    /* ── LAYOUT ──────────────────────────────────────────────────────────── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+    .section-dark    { background: var(--dark-bg);    padding: var(--sp); }
+    .section-light   { background: var(--light-bg);   padding: var(--sp); }
+    .section-deepest { background: var(--deeper-dark); padding: var(--sp); }
+
+    /* ── TYPOGRAPHY ──────────────────────────────────────────────────────── */
+    h1, h2, h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      line-height: 1.0;
+    }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.13em; text-transform: uppercase;
+      color: var(--electric);
+      display: block; margin-bottom: 20px;
+    }
+    .section-label.on-light { color: var(--electric); }
+
+    /* ── FADE-IN ─────────────────────────────────────────────────────────── */
+    .fi {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .fi.visible { opacity: 1; transform: translateY(0); }
+    .fi.d1 { transition-delay: 0.10s; }
+    .fi.d2 { transition-delay: 0.20s; }
+    .fi.d3 { transition-delay: 0.30s; }
+    .fi.d4 { transition-delay: 0.40s; }
+
+    /* ── BUTTONS ─────────────────────────────────────────────────────────── */
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--electric); color: #fff;
+      padding: 14px 28px; border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-feature-settings: "cv01","ss03";
+      font-size: 15px; font-weight: 500;
+      letter-spacing: -0.165px;
+      border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--electric-hover); transform: translateY(-1px); }
+    .btn-primary.pulse { animation: btn-pulse 2s infinite; }
+
+    /* Pill swap button */
+    .btn-swap {
+      display: inline-flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: var(--electric); color: #fff;
+      padding: 14px 32px; border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-feature-settings: "cv01","ss03";
+      font-size: 15px; font-weight: 500;
+      min-width: 290px; height: 50px;
+      border: none; cursor: pointer;
+      animation: btn-pulse 2s infinite;
+      transition: background 0.2s;
+    }
+    .btn-swap:hover { background: var(--electric-hover); }
+    .btn-swap .t-a, .btn-swap .t-b {
+      position: absolute;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      white-space: nowrap;
+    }
+    .btn-swap .t-a { transform: translateY(0); opacity: 1; }
+    .btn-swap .t-b { transform: translateY(110%); opacity: 0; }
+    .btn-swap:hover .t-a { transform: translateY(-110%); opacity: 0; }
+    .btn-swap:hover .t-b { transform: translateY(0); opacity: 1; }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.04);
+      color: var(--text-body);
+      padding: 14px 28px; border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-feature-settings: "cv01","ss03";
+      font-size: 15px; font-weight: 400;
+      border: 1px solid var(--border);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.07);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    /* ── KEYFRAMES ───────────────────────────────────────────────────────── */
+    @keyframes btn-pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(30,106,255,0.55); }
+      65%  { box-shadow: 0 0 0 12px rgba(30,106,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(30,106,255,0); }
+    }
+    @keyframes marquee-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes dot-blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.35; }
+    }
+
+    /* ── HERO ────────────────────────────────────────────────────────────── */
+    #hero {
+      background: var(--dark-bg);
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 120px 24px;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(30,106,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #particle-canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      z-index: 1; pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 880px; margin: 0 auto;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(30,106,255,0.1);
+      border: 1px solid rgba(30,106,255,0.28);
+      color: var(--electric);
+      padding: 6px 16px; border-radius: 9999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-bottom: 32px;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--electric); border-radius: 50%;
+      animation: dot-blink 1.5s ease-in-out infinite;
+    }
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(48px, 7.5vw, 76px);
+      letter-spacing: -2.4px;
+      line-height: 1.0;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+    .hero-title .accent {
+      background: linear-gradient(120deg, #F7F9FC 30%, var(--electric) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 20px; font-weight: 400;
+      line-height: 1.65; letter-spacing: -0.165px;
+      color: var(--text-body);
+      max-width: 580px;
+      margin: 0 auto 40px;
+    }
+    .hero-ctas {
+      display: flex; gap: 14px;
+      justify-content: center; flex-wrap: wrap;
+    }
+
+    /* ── MARQUEE ─────────────────────────────────────────────────────────── */
+    .marquee-strip {
+      background: var(--deeper-dark);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 0; overflow: hidden;
+    }
+    .marquee-inner {
+      display: flex; width: max-content;
+      animation: marquee-scroll 24s linear infinite;
+    }
+    .marquee-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .mdot { color: var(--electric); margin: 0 18px; }
+
+    /* ── SECTION 01: OUTCOME ─────────────────────────────────────────────── */
+    #outcome { padding: var(--sp); background: var(--dark-bg); }
+    #outcome h2 {
+      font-size: clamp(36px, 4.5vw, 50px);
+      letter-spacing: -1.5px; line-height: 1.06;
+      margin-bottom: 24px;
+    }
+    #outcome .body-text {
+      font-size: 18px; font-weight: 400;
+      line-height: 1.72; letter-spacing: -0.165px;
+      color: var(--text-body); margin-bottom: 36px;
+      max-width: 720px;
+    }
+    .feature-pills { display: flex; gap: 12px; flex-wrap: wrap; }
+    .fp {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text-body);
+      padding: 8px 16px; border-radius: 9999px;
+      font-size: 14px; font-weight: 400;
+    }
+    .fp::before { content: '—'; color: var(--text-muted); font-size: 12px; }
+
+    /* ── SECTION 02: MECHANISM ───────────────────────────────────────────── */
+    #mechanism { background: var(--light-bg); padding: var(--sp); }
+    #mechanism h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      letter-spacing: -1.5px;
+      color: var(--text-dark); margin-bottom: 56px;
+      max-width: 580px;
+    }
+    .pillar-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 24px; margin-bottom: 56px;
+    }
+    .pillar-card {
+      background: var(--light-surface);
+      border-radius: 8px; padding: 32px;
+      position: relative; overflow: hidden;
+      box-shadow:
+        var(--navy-shadow) 0px 0px 0px 1px,
+        var(--navy-shadow-lg) 0px 6px 16px -4px,
+        rgba(15,43,70,0.07) 0px 24px 40px -12px;
+    }
+    .pillar-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--electric);
+    }
+    .pillar-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--electric); margin-bottom: 12px;
+    }
+    .pillar-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 19px; font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text-dark); margin-bottom: 18px;
+    }
+    .pillar-card ul { list-style: none; padding: 0; }
+    .pillar-card ul li {
+      font-size: 14px; font-weight: 400;
+      color: var(--text-dark-body); line-height: 1.6;
+      padding: 8px 0; letter-spacing: -0.1px;
+      border-bottom: 1px solid rgba(15,43,70,0.07);
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .pillar-card ul li:last-child { border-bottom: none; }
+    .pillar-card ul li::before {
+      content: '›'; color: var(--electric);
+      font-size: 15px; font-weight: 700; flex-shrink: 0; margin-top: 0px;
+    }
+    .table-wrap {
+      background: var(--light-surface); border-radius: 8px; overflow: hidden;
+      box-shadow: var(--navy-shadow) 0px 0px 0px 1px, var(--navy-shadow-lg) 0px 4px 16px -4px;
+    }
+    .table-head-row {
+      padding: 20px 28px 16px;
+      border-bottom: 1px solid rgba(15,43,70,0.08);
+    }
+    .table-head-row h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px; font-weight: 700;
+      color: var(--text-dark);
+    }
+    .exp-table { width: 100%; border-collapse: collapse; }
+    .exp-table thead th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-dark-muted); padding: 12px 28px;
+      text-align: left; border-bottom: 1px solid rgba(15,43,70,0.08);
+    }
+    .exp-table tbody tr { border-bottom: 1px solid rgba(15,43,70,0.06); }
+    .exp-table tbody tr:last-child { border-bottom: none; }
+    .exp-table tbody tr:hover { background: rgba(15,43,70,0.025); }
+    .exp-table tbody td { padding: 16px 28px; font-size: 15px; color: var(--text-dark-body); }
+    .exp-table tbody td:first-child {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px; font-weight: 500;
+      color: var(--text-dark); white-space: nowrap;
+    }
+
+    /* ── SECTION 03: PROOF ───────────────────────────────────────────────── */
+    #proof { background: var(--dark-bg); padding: var(--sp); }
+    #proof h2 {
+      font-size: clamp(36px, 4.5vw, 50px);
+      letter-spacing: -1.5px; margin-bottom: 10px;
+    }
+    .proof-client {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px; color: var(--text-muted);
+      letter-spacing: 0.04em; margin-bottom: 56px;
+    }
+    .metric-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 24px; margin-bottom: 44px;
+    }
+    .metric-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 36px 32px;
+      position: relative; overflow: hidden;
+    }
+    .metric-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--electric) 40%, var(--electric) 60%, transparent 100%);
+      opacity: 0.6;
+    }
+    .metric-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(40px, 5vw, 58px); font-weight: 700;
+      color: var(--text-primary); letter-spacing: -1px;
+      line-height: 1.0; margin-bottom: 10px;
+      display: block;
+    }
+    .metric-lbl {
+      font-size: 14px; font-weight: 400;
+      color: var(--text-muted); letter-spacing: -0.1px;
+      line-height: 1.5; margin-bottom: 14px;
+    }
+    .metric-delta {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 500;
+      color: var(--electric);
+      background: rgba(30,106,255,0.1);
+      border: 1px solid rgba(30,106,255,0.22);
+      padding: 3px 8px; border-radius: 4px;
+      letter-spacing: 0.02em;
+    }
+    .proof-sub {
+      font-size: 16px; color: var(--text-muted);
+      letter-spacing: -0.165px;
+    }
+
+    /* ── SECTION 04: OFFER STACK ─────────────────────────────────────────── */
+    #offer { background: var(--light-bg); padding: var(--sp); }
+    #offer h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      letter-spacing: -1.5px; color: var(--text-dark);
+      margin-bottom: 52px; max-width: 640px;
+    }
+    .offer-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 24px; margin-bottom: 24px;
+    }
+    .offer-block {
+      background: var(--light-surface);
+      border-radius: 8px; padding: 32px;
+      box-shadow:
+        rgba(0,0,0,0.06) 0px 0px 0px 1px,
+        rgba(0,0,0,0.04) 0px 2px 8px,
+        #F7F9FC 0px 0px 0px 1px inset;
+    }
+    .offer-block.full { grid-column: span 2; }
+    .offer-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--electric); margin-bottom: 16px;
+    }
+    .offer-list { list-style: none; padding: 0; }
+    .offer-list li {
+      font-size: 14px; font-weight: 400;
+      color: var(--text-dark-body); line-height: 1.6;
+      padding: 8px 0; letter-spacing: -0.1px;
+      border-bottom: 1px solid rgba(15,43,70,0.06);
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .offer-list li:last-child { border-bottom: none; }
+    .offer-list li::before {
+      content: '✓'; color: var(--electric);
+      font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+    }
+    .offer-list.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+    .resp-callout {
+      background: rgba(15,43,70,0.04);
+      border: 1px solid rgba(15,43,70,0.1);
+      border-left: 3px solid var(--electric);
+      border-radius: 6px; padding: 24px 28px;
+      margin-top: 0;
+    }
+    .resp-callout h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px; font-weight: 700;
+      color: var(--text-dark); margin-bottom: 14px;
+    }
+    .resp-list { list-style: none; padding: 0; }
+    .resp-list li {
+      font-size: 14px; color: var(--text-dark-body);
+      line-height: 1.6; padding: 5px 0;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .resp-list li::before { content: '→'; color: var(--text-dark-muted); flex-shrink: 0; }
+
+    /* ── SECTION 05: TIER TABLE ──────────────────────────────────────────── */
+    #investment { background: var(--dark-bg); padding: var(--sp); }
+    #investment h2 {
+      font-size: clamp(32px, 4vw, 50px);
+      letter-spacing: -1.5px; margin-bottom: 12px;
+    }
+    .invest-sub {
+      font-size: 16px; color: var(--text-muted);
+      letter-spacing: -0.165px; margin-bottom: 52px;
+    }
+    .tier-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 24px; margin-bottom: 40px; align-items: start;
+    }
+    .tier-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 32px;
+      position: relative;
+    }
+    .tier-card.featured {
+      background: rgba(30,106,255,0.055);
+      border-color: rgba(30,106,255,0.45);
+      box-shadow: 0 0 48px rgba(30,106,255,0.08);
+    }
+    .tier-card.locked { opacity: 0.5; }
+    .tier-badge-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 4px; margin-bottom: 16px;
+    }
+    .tb-available {
+      background: rgba(30,106,255,0.15);
+      color: var(--electric);
+      border: 1px solid rgba(30,106,255,0.3);
+    }
+    .tb-locked {
+      background: rgba(255,255,255,0.05);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+    .tier-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px; font-weight: 700; letter-spacing: -0.4px;
+      color: var(--text-primary); margin-bottom: 4px;
+    }
+    .tier-channel { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
+    .tier-full-rate {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; color: var(--text-muted);
+      text-decoration: line-through; margin-bottom: 4px;
+    }
+    .tier-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 46px; font-weight: 700; letter-spacing: -1.2px;
+      color: var(--text-primary); line-height: 1.0; margin-bottom: 4px;
+    }
+    .tier-price-sm {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px; font-weight: 700; letter-spacing: -0.6px;
+      color: var(--text-muted); line-height: 1.0; margin-bottom: 4px;
+    }
+    .tier-period { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
+    .tier-divider { height: 1px; background: var(--border-subtle); margin: 18px 0; }
+    .tier-features { list-style: none; padding: 0; margin-bottom: 24px; }
+    .tier-features li {
+      font-size: 13px; color: var(--text-body);
+      padding: 7px 0; letter-spacing: -0.1px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .tier-features li:last-child { border-bottom: none; }
+    .tier-features li::before { content: '›'; color: var(--electric); font-size: 14px; flex-shrink: 0; }
+    .tier-locked-note {
+      font-size: 12px; color: var(--text-muted);
+      font-style: italic; text-align: center; padding-top: 8px;
+    }
+    .value-row {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 32px; margin-top: 8px;
+      display: flex; gap: 40px; align-items: center;
+      flex-wrap: wrap;
+    }
+    .vr-stat .vr-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px; font-weight: 700; color: var(--text-primary);
+    }
+    .vr-stat .vr-num.blue { color: var(--electric); }
+    .vr-stat .vr-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* ── SECTION 06: WHAT WE ASK ─────────────────────────────────────────── */
+    #what-we-ask {
+      background: var(--dark-bg); padding: var(--sp);
+      border-top: 1px solid var(--border-subtle);
+    }
+    #what-we-ask h2 {
+      font-size: clamp(32px, 4vw, 50px);
+      letter-spacing: -1.5px; margin-bottom: 12px;
+    }
+    .ask-sub { font-size: 16px; color: var(--text-muted); margin-bottom: 48px; }
+    .ask-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 24px 64px;
+    }
+    .ask-col-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .ask-list { list-style: none; padding: 0; }
+    .ask-item {
+      padding: 16px 0; border-bottom: 1px solid var(--border-subtle);
+      display: grid; grid-template-columns: 26px 1fr; gap: 16px;
+      align-items: start;
+    }
+    .ask-item:last-child { border-bottom: none; }
+    .ask-n {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; font-weight: 700; color: var(--electric); margin-top: 1px;
+    }
+    .ask-t {
+      font-size: 15px; font-weight: 500; color: var(--text-primary);
+      letter-spacing: -0.165px; margin-bottom: 4px;
+    }
+    .ask-b { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+    .no-obligation {
+      margin-top: 40px;
+      padding: 18px 24px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 13px; color: var(--text-muted);
+      text-align: center; letter-spacing: -0.1px;
+    }
+
+    /* ── SECTION 07: GUARANTEE ───────────────────────────────────────────── */
+    #guarantee { background: var(--light-bg); padding: var(--sp); }
+    #guarantee h2 {
+      font-size: clamp(36px, 5vw, 56px);
+      letter-spacing: -1.8px; color: var(--text-dark); margin-bottom: 24px;
+    }
+    .guarantee-body {
+      font-size: 18px; font-weight: 400; line-height: 1.65;
+      letter-spacing: -0.165px;
+      color: var(--text-dark-body); margin-bottom: 36px;
+      max-width: 660px;
+    }
+    .guarantee-list { list-style: none; padding: 0; margin-bottom: 48px; }
+    .guarantee-item {
+      display: grid; grid-template-columns: 40px 1fr;
+      gap: 20px; align-items: start;
+      padding: 20px 0; border-bottom: 1px solid rgba(15,43,70,0.08);
+    }
+    .guarantee-item:last-child { border-bottom: none; }
+    .g-num {
+      width: 34px; height: 34px;
+      background: var(--dark-bg); border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px; font-weight: 700;
+      color: var(--text-primary); flex-shrink: 0;
+    }
+    .g-text {
+      font-size: 16px; color: var(--text-dark-body);
+      line-height: 1.65; letter-spacing: -0.165px;
+      padding-top: 6px;
+    }
+    .q3-callout {
+      background: var(--light-surface);
+      border-left: 3px solid var(--electric);
+      border-radius: 6px; padding: 28px 32px;
+      box-shadow:
+        var(--navy-shadow) 0px 0px 0px 1px,
+        var(--navy-shadow-lg) 0px 6px 20px -4px;
+    }
+    .q3-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--electric); margin-bottom: 12px;
+    }
+    .q3-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px; font-weight: 700;
+      letter-spacing: -0.5px; color: var(--text-dark);
+      line-height: 1.35;
+    }
+
+    /* ── SECTION 08: SCARCITY ────────────────────────────────────────────── */
+    #scarcity { background: var(--dark-bg); padding: var(--sp); }
+    #scarcity h2 {
+      font-size: clamp(40px, 6vw, 68px);
+      letter-spacing: -2px; margin-bottom: 16px;
+    }
+    .scarcity-body {
+      font-size: 18px; color: var(--text-body);
+      letter-spacing: -0.165px; margin-bottom: 48px;
+    }
+    .spots {
+      display: flex; gap: 14px; margin-bottom: 44px; flex-wrap: wrap;
+    }
+    .spot {
+      width: 56px; height: 56px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px; font-weight: 700;
+    }
+    .spot.taken { background: var(--electric); color: #fff; }
+    .spot.open {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .scarcity-note { font-size: 14px; color: var(--text-muted); font-style: italic; }
+
+    /* ── SECTION 09: CTA ─────────────────────────────────────────────────── */
+    #cta { background: var(--deeper-dark); padding: var(--sp); }
+    #cta h2 {
+      font-size: clamp(36px, 5.5vw, 60px);
+      letter-spacing: -1.8px; margin-bottom: 20px; max-width: 640px;
+    }
+    .cta-body {
+      font-size: 18px; color: var(--text-body); line-height: 1.65;
+      letter-spacing: -0.165px; margin-bottom: 36px; max-width: 560px;
+    }
+    .cta-btn-wrap { margin-bottom: 52px; }
+    .calendly-block {
+      background: rgba(255,255,255,0.02);
+      border: 1px dashed rgba(30,106,255,0.28);
+      border-radius: 8px; padding: 52px 40px;
+      text-align: center; max-width: 680px; margin-bottom: 48px;
+    }
+    .calendly-block .cal-icon { font-size: 28px; margin-bottom: 14px; }
+    .calendly-block p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .calendly-block p + p { margin-top: 6px; color: rgba(123,146,170,0.55); font-size: 10px; }
+    footer {
+      padding-top: 28px; border-top: 1px solid var(--border-subtle);
+      font-size: 13px; color: var(--text-muted);
+      letter-spacing: -0.1px;
+    }
+    footer a { color: var(--electric); }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .pillar-grid { grid-template-columns: 1fr 1fr; }
+      .tier-grid   { grid-template-columns: 1fr; max-width: 460px; }
+    }
+    @media (max-width: 768px) {
+      :root { --sp: 72px 20px; }
+      .container     { padding: 0 20px; }
+      .pillar-grid   { grid-template-columns: 1fr; }
+      .metric-grid   { grid-template-columns: 1fr; }
+      .offer-grid    { grid-template-columns: 1fr; }
+      .offer-block.full { grid-column: span 1; }
+      .offer-list.two-col { grid-template-columns: 1fr; }
+      .ask-grid      { grid-template-columns: 1fr; gap: 32px; }
+      .tier-grid     { grid-template-columns: 1fr; max-width: 100%; }
+      .hero-ctas     { flex-direction: column; align-items: center; }
+      .btn-swap      { min-width: auto; width: 100%; max-width: 360px; }
+      .value-row     { gap: 24px; }
+    }
+    @media (max-width: 480px) {
+      .hero-title    { letter-spacing: -1.5px; }
+      .q3-text       { font-size: 18px; }
+      #scarcity h2   { letter-spacing: -1.5px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- ─── SECTION 0: HERO ─────────────────────────────────────────────────── -->
+<section id="hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="container">
+    <div class="hero-content fi">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Founding Partner — 3 spots remaining
+      </div>
+      <h1 class="hero-title">
+        Your Pipeline Should<br>
+        <span class="accent">Fill Itself.</span>
+      </h1>
+      <p class="hero-sub">
+        We build the AI-powered growth engine that makes that happen — and we run it for you.
+      </p>
+      <div class="hero-ctas">
+        <a href="#cta" class="btn-swap">
+          <span class="t-a">Book Your Free Growth Audit →</span>
+          <span class="t-b">3 spots left — Book Now →</span>
+        </a>
+        <a href="#mechanism" class="btn-ghost">See How It Works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ──────────────────────────────────────────────────────────── -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-text">AI Content Engine<span class="mdot">·</span>Cold Email Outreach<span class="mdot">·</span>Paid Ads Management<span class="mdot">·</span>Continuous Improvement Loop<span class="mdot">·</span>AI Knowledge Base<span class="mdot">·</span>Weekly Content Batches<span class="mdot">·</span>Brand Voice AI<span class="mdot">·</span>Autonomous Distribution<span class="mdot">·</span>&nbsp;</span>
+    <span class="marquee-text">AI Content Engine<span class="mdot">·</span>Cold Email Outreach<span class="mdot">·</span>Paid Ads Management<span class="mdot">·</span>Continuous Improvement Loop<span class="mdot">·</span>AI Knowledge Base<span class="mdot">·</span>Weekly Content Batches<span class="mdot">·</span>Brand Voice AI<span class="mdot">·</span>Autonomous Distribution<span class="mdot">·</span>&nbsp;</span>
+  </div>
+</div>
+
+<!-- ─── SECTION 01: OUTCOME ──────────────────────────────────────────────── -->
+<section id="outcome" class="section-dark">
+  <div class="container">
+    <span class="section-label fi">01 — The Dream Outcome</span>
+    <h2 class="fi d1">Three months from now,<br>your pipeline runs itself.</h2>
+    <p class="body-text fi d2">
+      You have a system producing brand-aligned content every week, distributing it across your channels, and running active outreach on your behalf — compounding week on week — without you writing copy, managing a vendor, or hiring anyone new.
+    </p>
+    <div class="feature-pills fi d3">
+      <span class="fp">No hiring</span>
+      <span class="fp">No writing</span>
+      <span class="fp">No vendor management</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 02: MECHANISM ────────────────────────────────────────────── -->
+<section id="mechanism" class="section-light">
+  <div class="container">
+    <span class="section-label on-light fi">02 — How It Works</span>
+    <h2 class="fi d1">Three pillars. One system.<br>Running every week.</h2>
+
+    <div class="pillar-grid">
+      <div class="pillar-card fi d1">
+        <div class="pillar-num">Pillar 01</div>
+        <h3>Content Intelligence</h3>
+        <ul>
+          <li>Custom AI Knowledge Base built from your expertise and IP</li>
+          <li>ICP-aligned, brand-voiced content across your active channels</li>
+          <li>Content batch delivered every Friday morning</li>
+        </ul>
+      </div>
+      <div class="pillar-card fi d2">
+        <div class="pillar-num">Pillar 02</div>
+        <h3>Automated Orchestration</h3>
+        <ul>
+          <li>BHA controls scheduling and distribution — content posts on your behalf</li>
+          <li>Cold email sequences built, launched, and managed via BHA infrastructure</li>
+          <li>Platform-specific formatting and timing optimised per channel</li>
+        </ul>
+      </div>
+      <div class="pillar-card fi d3">
+        <div class="pillar-num">Pillar 05</div>
+        <h3>Continuous Improvement</h3>
+        <ul>
+          <li>Weekly AI auto-research loop — learning what's working, refining what isn't</li>
+          <li>Monthly Performance Improvement Report</li>
+          <li>Monthly Loom walkthrough — results, reasoning, next month's plan</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-wrap fi">
+      <div class="table-head-row">
+        <h3>What to Expect, Month by Month</h3>
+      </div>
+      <table class="exp-table">
+        <thead>
+          <tr><th>Month</th><th>What to Expect</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Month 1</td><td>System built and running. Content publishing. Outreach active.</td></tr>
+          <tr><td>Month 2</td><td>Early traction signals visible. Pillar 5 refinements kicking in.</td></tr>
+          <tr><td>Month 3</td><td>Compounding output. Outreach warm. System improving week on week.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 03: PROOF ────────────────────────────────────────────────── -->
+<section id="proof" class="section-dark">
+  <div class="container">
+    <span class="section-label fi">03 — Proof</span>
+    <h2 class="fi d1">One client. Real numbers.</h2>
+    <p class="proof-client fi d2">Raddex Radiology — 6 months with BHA</p>
+
+    <div class="metric-grid">
+      <div class="metric-card fi d1">
+        <span class="metric-num"
+          data-start="52000" data-end="500000"
+          data-fmt="Nk+"
+        >52K+</span>
+        <div class="metric-lbl">monthly impressions</div>
+        <span class="metric-delta">↑ from 52K before BHA</span>
+      </div>
+      <div class="metric-card fi d2">
+        <span class="metric-num"
+          data-start="50000" data-end="16000"
+          data-fmt="RNk"
+        >R50K</span>
+        <div class="metric-lbl">monthly content cost</div>
+        <span class="metric-delta">↓ from R50K agency equivalent</span>
+      </div>
+      <div class="metric-card fi d3">
+        <span class="metric-num"
+          data-start="1" data-end="10"
+          data-fmt="Nx"
+        >10x</span>
+        <div class="metric-lbl">content output</div>
+        <span class="metric-delta">same brand voice, zero extra hours</span>
+      </div>
+    </div>
+
+    <p class="proof-sub fi">Ready to be our next case study?</p>
+  </div>
+</section>
+
+<!-- ─── SECTION 04: OFFER STACK ──────────────────────────────────────────── -->
+<section id="offer" class="section-light">
+  <div class="container">
+    <span class="section-label on-light fi">04 — What You Get</span>
+    <h2 class="fi d1">Everything that runs your growth.<br>Nothing you have to manage.</h2>
+
+    <div class="offer-grid">
+      <div class="offer-block fi d1">
+        <div class="offer-tag">Month 0 — Partnership Kickoff</div>
+        <ul class="offer-list">
+          <li>Deep Discovery session — your business, ICP, voice, positioning</li>
+          <li>Custom AI Knowledge Base built from your materials</li>
+          <li>Lead gen channel selected: organic + cold email OR organic + paid ads</li>
+          <li>System Architecture Document delivered end of Week 2</li>
+          <li>Sample creative for your channel mix, ready to deploy</li>
+        </ul>
+      </div>
+      <div class="offer-block fi d2">
+        <div class="offer-tag">Every Week — The System</div>
+        <ul class="offer-list">
+          <li>Brand-voiced content batch, delivered every Friday morning</li>
+          <li>BHA posts on your behalf — scheduling and distribution fully managed</li>
+          <li>Cold email sequences live and running (you approve the template once)</li>
+          <li>Weekly refinement loop — what's working, what's changing next week</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="offer-block full fi" style="margin-bottom: 24px;">
+      <div class="offer-tag">Every Month — The Report</div>
+      <ul class="offer-list two-col">
+        <li>Performance Improvement Report — what worked, what didn't, what's next</li>
+        <li>Monthly Loom walkthrough — results, reasoning, the plan for next month</li>
+      </ul>
+    </div>
+
+    <div class="resp-callout fi">
+      <h4>Your Time Commitment — Light</h4>
+      <ul class="resp-list">
+        <li>Content approval: Friday morning delivery. You have Fri–Mon to review.</li>
+        <li>Cold email template approval — initial only. Then weekly update, same window.</li>
+        <li>Onboarding: 2 hours in Week 1 for voice profiling and Knowledge Base build.</li>
+        <li>Nurturing, closing, making sales — that's you. We fill the top of funnel.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 05: TIER TABLE ───────────────────────────────────────────── -->
+<section id="investment" class="section-dark">
+  <div class="container">
+    <span class="section-label fi">05 — The Investment</span>
+    <h2 class="fi d1">Founding Partner pricing.<br>80% below standard rate.</h2>
+    <p class="invest-sub fi d2">3 spots. Not a countdown. When they're filled, pricing moves to standard rate.</p>
+
+    <div class="tier-grid">
+      <div class="tier-card featured fi d1">
+        <span class="tier-badge-tag tb-available">Available Now</span>
+        <div class="tier-name">Foundation</div>
+        <div class="tier-channel">Organic + Cold Email</div>
+        <div class="tier-full-rate">~$7,500+/mo full rate</div>
+        <div class="tier-price">$1,500</div>
+        <div class="tier-period">/month · 3-month minimum · Setup fee waived</div>
+        <div class="tier-divider"></div>
+        <ul class="tier-features">
+          <li>Content Intelligence (Pillar 1)</li>
+          <li>Automated Orchestration (Pillar 2)</li>
+          <li>Cold email sequences, fully managed</li>
+          <li>Continuous Improvement (Pillar 5)</li>
+          <li>$7,500 setup fee — waived</li>
+          <li>All infrastructure costs absorbed by BHA</li>
+        </ul>
+        <a href="#cta" class="btn-primary" style="width:100%;justify-content:center;">Book Your Audit →</a>
+      </div>
+
+      <div class="tier-card locked fi d2">
+        <span class="tier-badge-tag tb-locked">🔒 Locked</span>
+        <div class="tier-name">Growth</div>
+        <div class="tier-channel">Organic + Paid Ads</div>
+        <div class="tier-full-rate">~$8,500+/mo full rate</div>
+        <div class="tier-price-sm">$1,700/mo</div>
+        <div class="tier-period">3-month minimum · Setup fee waived</div>
+        <div class="tier-divider"></div>
+        <ul class="tier-features">
+          <li>Everything in Foundation</li>
+          <li>Paid ads creative and management</li>
+          <li>3 ad creative refreshes per month</li>
+          <li>AI Lead Engine (Pillar 3) — early access</li>
+        </ul>
+        <div class="tier-locked-note">Available after Foundation results</div>
+      </div>
+
+      <div class="tier-card locked fi d3">
+        <span class="tier-badge-tag tb-locked">🔒 Locked</span>
+        <div class="tier-name">Scale</div>
+        <div class="tier-channel">Full Engine</div>
+        <div class="tier-price-sm">Custom pricing</div>
+        <div class="tier-period">Builds on Growth</div>
+        <div class="tier-divider"></div>
+        <ul class="tier-features">
+          <li>Everything in Growth</li>
+          <li>AI Lead Engine — qualifies and books meetings</li>
+          <li>Pre-call sales intelligence (Pillar 4)</li>
+          <li>Full autonomous growth system</li>
+        </ul>
+        <div class="tier-locked-note">Available after Growth results</div>
+      </div>
+    </div>
+
+    <div class="value-row fi">
+      <div class="vr-stat">
+        <div class="vr-num">$97,500+</div>
+        <div class="vr-lbl">Total year-one value at full rate</div>
+      </div>
+      <div class="vr-stat">
+        <div class="vr-num blue">$4,500</div>
+        <div class="vr-lbl">Your 3-month minimum investment</div>
+      </div>
+      <div class="vr-stat">
+        <div class="vr-num">$0</div>
+        <div class="vr-lbl">Setup fee — waived ($7,500 value)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 06: WHAT WE ASK ──────────────────────────────────────────── -->
+<section id="what-we-ask" class="section-dark">
+  <div class="container">
+    <span class="section-label fi">06 — What We Ask In Return</span>
+    <h2 class="fi d1">Because this rate doesn't<br>exist anywhere else.</h2>
+    <p class="ask-sub fi d2">Four things. Here's why each one matters.</p>
+
+    <div class="ask-grid">
+      <div class="fi d1">
+        <div class="ask-col-title">Required — Contractual</div>
+        <ul class="ask-list">
+          <li class="ask-item">
+            <span class="ask-n">01</span>
+            <div><div class="ask-t">Case study rights</div><div class="ask-b">Name, logo, results metrics, published. Your results power our proof.</div></div>
+          </li>
+          <li class="ask-item">
+            <span class="ask-n">02</span>
+            <div><div class="ask-t">Video testimonial</div><div class="ask-b">2–3 minutes, delivered by end of month 3.</div></div>
+          </li>
+          <li class="ask-item">
+            <span class="ask-n">03</span>
+            <div><div class="ask-t">Results data access</div><div class="ask-b">Leads generated, time saved, revenue impact — in our marketing.</div></div>
+          </li>
+          <li class="ask-item">
+            <span class="ask-n">04</span>
+            <div><div class="ask-t">Monthly feedback call</div><div class="ask-b">30 minutes. You help us sharpen the product. This is the real partnership.</div></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="fi d2">
+        <div class="ask-col-title">Best Effort — Partnership Spirit</div>
+        <ul class="ask-list">
+          <li class="ask-item">
+            <span class="ask-n">05</span>
+            <div><div class="ask-t">LinkedIn reference post</div><div class="ask-b">A post or approval. Not contractual — appreciated.</div></div>
+          </li>
+          <li class="ask-item">
+            <span class="ask-n">06</span>
+            <div><div class="ask-t">Referral introduction</div><div class="ask-b">2 businesses in your network at the 3-month mark.</div></div>
+          </li>
+        </ul>
+        <div class="no-obligation">
+          No equity. No lock-in beyond 3 months. No hidden obligations.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 07: GUARANTEE ────────────────────────────────────────────── -->
+<section id="guarantee" class="section-light">
+  <div class="container">
+    <span class="section-label on-light fi">07 — The Guarantee</span>
+    <h2 class="fi d1">We don't win<br>unless you do.</h2>
+    <p class="guarantee-body fi d2">
+      If at the end of 90 days we haven't delivered a fully operational system with 12 weeks of content published and active outreach running:
+    </p>
+
+    <ol class="guarantee-list fi d3">
+      <li class="guarantee-item">
+        <div class="g-num">1</div>
+        <div class="g-text">Your Founding Partner rate extends until we have — you don't pay full rate for an incomplete system.</div>
+      </li>
+      <li class="guarantee-item">
+        <div class="g-num">2</div>
+        <div class="g-text">The case study requirement is dropped entirely — you owe us nothing if we haven't earned it.</div>
+      </li>
+    </ol>
+
+    <div class="q3-callout fi d4">
+      <div class="q3-label">The Audit Promise</div>
+      <div class="q3-text">
+        "If the numbers make sense, we implement.<br>
+        If they don't, you keep the $2,500 report.<br>
+        No questions asked."
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 08: SCARCITY ─────────────────────────────────────────────── -->
+<section id="scarcity" class="section-dark">
+  <div class="container">
+    <span class="section-label fi">08 — Availability</span>
+    <h2 class="fi d1">3 spots remaining<br>of 5.</h2>
+    <p class="scarcity-body fi d2">
+      When they're filled, pricing moves to standard rate and the setup fee applies.
+    </p>
+
+    <div class="spots fi d3">
+      <div class="spot taken">✓</div>
+      <div class="spot taken">✓</div>
+      <div class="spot open" title="Available"></div>
+      <div class="spot open" title="Available"></div>
+      <div class="spot open" title="Available"></div>
+    </div>
+
+    <p class="scarcity-note fi d4">Founding Partner pricing does not roll over to new clients.</p>
+  </div>
+</section>
+
+<!-- ─── SECTION 09: CTA ──────────────────────────────────────────────────── -->
+<section id="cta" class="section-deepest">
+  <div class="container">
+    <span class="section-label fi">Book Your Audit</span>
+    <h2 class="fi d1">Book Your Free<br>AI Growth Audit</h2>
+    <p class="cta-body fi d2">
+      30 minutes. No pitch. Just a clear read on where your pipeline is leaking and what a system like this would do for your business. If it's a fit, we'll talk Founding Partner on that call.
+    </p>
+
+    <div class="cta-btn-wrap fi d3">
+      <a href="#" class="btn-swap pulse">
+        <span class="t-a">Book Your Audit →</span>
+        <span class="t-b">3 spots left — Book Now →</span>
+      </a>
+    </div>
+
+    <!--
+      CALENDLY INLINE EMBED
+      Replace the div below with your Calendly inline widget script.
+      Event URL: https://calendly.com/[your-link-here]
+      Available: Mon–Fri, 15:00–17:00 SAST
+      Example:
+        <div class="calendly-inline-widget"
+          data-url="https://calendly.com/callem-bluhorizon/ai-growth-audit"
+          style="min-width:320px;height:700px;"></div>
+        <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    -->
+    <div class="calendly-block fi d4" id="calendly-inline">
+      <div class="cal-icon">📅</div>
+      <p>CALENDLY INLINE EMBED</p>
+      <p>Replace this block · Mon–Fri · 15:00–17:00 SAST</p>
+    </div>
+
+    <footer>
+      Callem Simpson &nbsp;·&nbsp; Blu Horizon Agency &nbsp;·&nbsp;
+      <a href="mailto:callem@bluhorizonagency.com">callem@bluhorizonagency.com</a>
+    </footer>
+  </div>
+</section>
+
+<script>
+  // ── 1. SCROLL PROGRESS BAR ──────────────────────────────────────────────
+  const bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+  }, { passive: true });
+
+  // ── 2. FADE-IN OBSERVER ─────────────────────────────────────────────────
+  const fiObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        fiObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+  document.querySelectorAll('.fi').forEach(el => fiObs.observe(el));
+
+  // ── 3. COUNTER ANIMATION ────────────────────────────────────────────────
+  function formatNum(el, v) {
+    const fmt = el.dataset.fmt || 'N';
+    const n = Math.round(v);
+    if (fmt === 'Nk+')  return Math.round(n / 1000) + 'K+';
+    if (fmt === 'RNk')  return 'R' + Math.round(n / 1000) + 'K';
+    if (fmt === 'Nx')   return n + 'x';
+    return n.toLocaleString();
+  }
+
+  const counters = document.querySelectorAll('.metric-num[data-end]');
+  let countersFired = false;
+
+  const proofObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !countersFired) {
+      countersFired = true;
+      counters.forEach(el => {
+        const start    = +el.dataset.start;
+        const end      = +el.dataset.end;
+        const duration = 1800;
+        const t0       = performance.now();
+        const easeOut  = t => 1 - Math.pow(1 - t, 3);
+        function tick(now) {
+          const p = Math.min((now - t0) / duration, 1);
+          el.textContent = formatNum(el, start + (end - start) * easeOut(p));
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = formatNum(el, end);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+  }, { threshold: 0.35 });
+  const proofSec = document.getElementById('proof');
+  if (proofSec) proofObs.observe(proofSec);
+
+  // ── 4. PARTICLE CANVAS ──────────────────────────────────────────────────
+  const canvas = document.getElementById('particle-canvas');
+  const ctx    = canvas.getContext('2d');
+  const hero   = document.getElementById('hero');
+  let mouse    = { x: -9999, y: -9999 };
+  let visible  = true;
+
+  function resizeCanvas() {
+    canvas.width  = hero.offsetWidth;
+    canvas.height = hero.offsetHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas, { passive: true });
+
+  hero.addEventListener('mousemove', e => {
+    const r = hero.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+  }, { passive: true });
+  hero.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; }, { passive: true });
+
+  const heroVis = new IntersectionObserver(e => { visible = e[0].isIntersecting; });
+  heroVis.observe(hero);
+
+  class Dot {
+    constructor() { this.init(); }
+    init() {
+      this.x  = Math.random() * canvas.width;
+      this.y  = Math.random() * canvas.height;
+      this.bx = this.x; this.by = this.y;
+      this.vx = (Math.random() - 0.5) * 0.35;
+      this.vy = (Math.random() - 0.5) * 0.35;
+      this.r  = Math.random() * 1.6 + 0.8;
+    }
+    update() {
+      const dx = this.x - mouse.x, dy = this.y - mouse.y;
+      const d  = Math.sqrt(dx*dx + dy*dy);
+      const R  = 110;
+      if (d < R) {
+        const f = (R - d) / R;
+        const a = Math.atan2(dy, dx);
+        this.vx += Math.cos(a) * f * 0.7;
+        this.vy += Math.sin(a) * f * 0.7;
+      }
+      this.vx += (this.bx - this.x) * 0.0018;
+      this.vy += (this.by - this.y) * 0.0018;
+      this.vx *= 0.94; this.vy *= 0.94;
+      this.x  += this.vx; this.y  += this.vy;
+      if (this.x < 0) this.x = canvas.width;
+      if (this.x > canvas.width)  this.x = 0;
+      if (this.y < 0) this.y = canvas.height;
+      if (this.y > canvas.height) this.y = 0;
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(30,106,255,0.55)';
+      ctx.fill();
+    }
+  }
+
+  const dots = Array.from({ length: 60 }, () => new Dot());
+
+  function drawLines() {
+    for (let i = 0; i < dots.length; i++) {
+      for (let j = i + 1; j < dots.length; j++) {
+        const dx = dots[i].x - dots[j].x, dy = dots[i].y - dots[j].y;
+        const d  = Math.sqrt(dx*dx + dy*dy);
+        if (d < 130) {
+          ctx.beginPath();
+          ctx.moveTo(dots[i].x, dots[i].y);
+          ctx.lineTo(dots[j].x, dots[j].y);
+          ctx.strokeStyle = `rgba(30,106,255,${(1 - d/130) * 0.18})`;
+          ctx.lineWidth   = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function loop() {
+    if (visible) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      dots.forEach(d => { d.update(); d.draw(); });
+      drawLines();
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  // ── 5. SMOOTH SCROLL ────────────────────────────────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
